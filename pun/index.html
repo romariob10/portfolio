@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-shape="blob" data-motion="soft" data-face="curious" data-invert="silhouette">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131210">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Пунь — маленький питомец для большого экрана. Живёт рядом и показывает время по касанию.">
+  <title>Пунь — экранный питомец</title>
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pet.js"></script>
+</head>
+<body>
+  <main class="room" id="room" data-view="pet">
+    <button class="stage-touch" id="stage-touch" type="button" aria-label="Питомец. Показать время" aria-describedby="gesture-help"></button>
+    <p class="sr-only" id="gesture-help">Одно касание показывает время, два открывают настройки, три меняют тему.</p>
+
+    <header class="room-top">
+      <div class="wordmark">
+        <span class="wordmark-icon" aria-hidden="true"></span>
+        <span>
+          <strong id="wordmark-name">пунь<span>.</span></strong>
+          <small>экранный питомец</small>
+        </span>
+      </div>
+      <button class="icon-button fullscreen" id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран">
+        <span class="fullscreen-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </header>
+
+    <div class="scene" aria-hidden="true">
+      <div class="pet-anchor" id="pet-anchor">
+        <div class="pet" id="pet">
+          <div class="pet-body"></div>
+          <div class="face">
+            <div class="eyes">
+              <div class="eye"><span class="pupil"></span></div>
+              <div class="eye"><span class="pupil"></span></div>
+            </div>
+            <div class="mouth"></div>
+          </div>
+        </div>
+        <span class="pet-shadow"></span>
+      </div>
+    </div>
+
+    <section class="clock" id="clock" aria-label="Текущее время" aria-hidden="true" inert>
+      <div class="clock-inner">
+        <p id="clock-date" class="clock-date"></p>
+        <div class="clock-time">
+          <time id="clock-time"></time><span id="clock-seconds" class="clock-seconds" aria-hidden="true"></span>
+        </div>
+        <span id="clock-progress" class="clock-progress" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <footer class="room-bottom">
+      <div class="mood" id="mood"><i aria-hidden="true"></i><span id="mood-label">Любопытничает</span></div>
+      <nav class="gestures" aria-label="Управление питомцем">
+        <button data-action="clock" type="button" aria-label="Время, одно касание">
+          <span class="tap-dots" aria-hidden="true"><i></i></span><span>Время</span>
+        </button>
+        <button data-action="settings" type="button" aria-label="Настройки, два касания">
+          <span class="tap-dots" aria-hidden="true"><i></i><i></i></span><span>Настройки</span>
+        </button>
+        <button data-action="theme" type="button" aria-label="Тема, три касания">
+          <span class="tap-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Тема</span>
+        </button>
+      </nav>
+    </footer>
+  </main>
+
+  <dialog class="settings" id="settings" aria-labelledby="settings-title">
+    <div class="settings-frame">
+      <header class="settings-header">
+        <div class="settings-title-wrap">
+          <span class="settings-mark" aria-hidden="true"><i></i><i></i></span>
+          <h1 id="settings-title">Настройки</h1>
+        </div>
+        <button class="icon-button close-settings" id="close-settings" type="button" aria-label="Закрыть настройки"><span aria-hidden="true"></span></button>
+      </header>
+
+      <div class="settings-tabs" role="tablist" aria-label="Разделы настроек">
+        <button id="tab-pet" role="tab" aria-selected="true" aria-controls="panel-pet" type="button">Питомец</button>
+        <button id="tab-clock" role="tab" aria-selected="false" aria-controls="panel-clock" tabindex="-1" type="button">Часы</button>
+        <button id="tab-screen" role="tab" aria-selected="false" aria-controls="panel-screen" tabindex="-1" type="button">Экран</button>
+      </div>
+
+      <div class="settings-content" id="settings-content">
+        <section id="panel-pet" role="tabpanel" aria-labelledby="tab-pet" tabindex="0">
+          <fieldset>
+            <legend>Цвет</legend>
+            <div class="palette" id="palette" role="group" aria-label="Цвет питомца"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Форма</legend>
+            <div class="shape-options" role="group" aria-label="Форма питомца">
+              <button type="button" data-pref="shape" data-value="blob"><span class="shape-sample shape-blob" aria-hidden="true"></span>Капля</button>
+              <button type="button" data-pref="shape" data-value="round"><span class="shape-sample shape-round" aria-hidden="true"></span>Шар</button>
+              <button type="button" data-pref="shape" data-value="puff"><span class="shape-sample shape-puff" aria-hidden="true"></span>Подушка</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Настроение</legend>
+            <div class="choice" role="group" aria-label="Настроение">
+              <button type="button" data-pref="mood" data-value="auto">Само</button>
+              <button type="button" data-pref="mood" data-value="curious">Любопытство</button>
+              <button type="button" data-pref="mood" data-value="happy">Радость</button>
+              <button type="button" data-pref="mood" data-value="sleepy">Дрёма</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Движение</legend>
+            <div class="choice" role="group" aria-label="Движение">
+              <button type="button" data-pref="motion" data-value="still">Стоп</button>
+              <button type="button" data-pref="motion" data-value="soft">Тихо</button>
+              <button type="button" data-pref="motion" data-value="lively">Живее</button>
+            </div>
+          </fieldset>
+          <label class="setting-row"><span>Следит за касанием</span><input type="checkbox" class="switch" data-check="follow"></label>
+          <label class="setting-row name-row" for="pet-name"><span>Имя</span><input id="pet-name" class="name-field" maxlength="18" autocomplete="off" spellcheck="false"></label>
+        </section>
+
+        <section id="panel-clock" role="tabpanel" aria-labelledby="tab-clock" tabindex="0" hidden>
+          <fieldset>
+            <legend>Формат времени</legend>
+            <div class="choice" role="group" aria-label="Формат времени">
+              <button type="button" data-pref="format" data-value="24">24 часа</button>
+              <button type="button" data-pref="format" data-value="12">12 часов</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Сколько показывать</legend>
+            <div class="choice" role="group" aria-label="Сколько показывать часы">
+              <button type="button" data-pref="duration" data-value="5">5 сек</button>
+              <button type="button" data-pref="duration" data-value="15">15 сек</button>
+              <button type="button" data-pref="duration" data-value="30">30 сек</button>
+              <button type="button" data-pref="duration" data-value="0">Всегда</button>
+            </div>
+          </fieldset>
+          <label class="setting-row"><span>Показывать дату</span><input type="checkbox" class="switch" data-check="date"></label>
+          <label class="setting-row"><span>Показывать секунды</span><input type="checkbox" class="switch" data-check="seconds"></label>
+          <button type="button" class="text-button preview-clock" id="preview-clock">Посмотреть часы</button>
+        </section>
+
+        <section id="panel-screen" role="tabpanel" aria-labelledby="tab-screen" tabindex="0" hidden>
+          <fieldset>
+            <legend>Тема</legend>
+            <div class="choice" role="group" aria-label="Тема">
+              <button type="button" data-pref="theme" data-value="dark">Тёмная</button>
+              <button type="button" data-pref="theme" data-value="color">Цветная</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Питомец на цветном фоне</legend>
+            <div class="choice" role="group" aria-label="Питомец на цветном фоне">
+              <button type="button" data-pref="invert" data-value="silhouette">Силуэт</button>
+              <button type="button" data-pref="invert" data-value="eyes">Только глаза</button>
+            </div>
+          </fieldset>
+          <label class="setting-row"><span>Подсказки жестов</span><input type="checkbox" class="switch" data-check="hints"></label>
+          <label class="setting-row"><span>Не гасить экран</span><input type="checkbox" class="switch" data-check="awake"></label>
+          <p class="setting-note" id="awake-note" role="status" hidden></p>
+          <button type="button" class="text-button fullscreen-setting" id="fullscreen-setting">На весь экран</button>
+          <p class="setting-note" id="fullscreen-note" hidden></p>
+        </section>
+      </div>
+
+      <footer class="settings-footer">
+        <button class="reset-button" type="button" id="reset-settings">Сбросить</button>
+        <button class="done-button" type="button" id="done-settings">Готово</button>
+      </footer>
+    </div>
+  </dialog>
+  <div class="sr-only" id="announcement" role="status"></div>
+</body>
+</html>

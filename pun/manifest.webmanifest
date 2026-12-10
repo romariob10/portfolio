@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Пунь — экранный питомец",
+  "short_name": "Пунь",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#131210",
+  "theme_color": "#131210",
+  "icons": [
+    { "src": "icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
